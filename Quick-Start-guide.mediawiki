@@ -1,0 +1,106 @@
+
+A [[capped requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/CappedLatencyRequirement.html]] is one which specifies a rigid upper bound on the latency of a given operation. If specified in words, it would read something like //"operation **y** shall take no longer than **x** milliseconds to complete"//.
+
+To demonstrate [[this type of requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/CappedLatencyRequirement.html]] we use a variation of the ubiquitous //Hello World// theme so beloved by us and generations of programmers the world over. The code for this example can be downloaded from [[this subversion folder>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/spring/annotations/helloworld]].
+
+To begin, please download the [[entire source code and dependent libraries>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/spring/annotations/helloworld] , and set it up in your favourite IDE. When setup in the [[Eclipse IDE~>~>http://www.eclipse.org]], this example will be laid out as follows:
+
+image:example-1-hello-world.png
+
+
+Once setup, you can run the sample by executing the //main(...)// method on class //[[HelloWorld.java>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilonexamples/directapi/helloworld/HelloWorld.java]]//, which serves as the entry-point for the sample. The output which results from doing so should look as follows:
+
+> 40 [main] INFO com.obixlabs.epsilon.configuration.EpsilonConfigurationReader - Reading Epsilon configuration file from: CLASSPATH:/epsilon-cfg.xml
+> Aloha -;)
+> 290 [Thread-0] INFO Epsilon-Samples-Logger - main: WorkCategory  'HelloWorld' exceeded specified latency 80.
+
+
+The above trace, in itself, actually provides a good means of understanding the behaviour of [[Epsilon>>http://www.obix-labs.com/display/jsp/technology/epsilon.jsp]]. From the first line, we can see that it loads the [[epsilon configuration>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilon-cfg.xml]] from a file called [[epsilon-cfg.xml>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilon-cfg.xml]] on the application's [[classpath>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonConstants.html#DEFAULT_CONFIGURATION_RESOURCE_NAME]]. The [[application code>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilonexamples/directapi/helloworld/HelloWorld.java]] then prints out the word //Aloha// (hello in English). The following line tells us that the application exceeded the specified upper-bound for this task, which is 80 milliseconds.
+To understand this better, let us delve into the code. We start with the application's entry-point //[[HelloWorld.java>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilonexamples/directapi/helloworld/HelloWorld.java]]//.
+
+===== //[[HelloWorld.java>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilonexamples/directapi/helloworld/HelloWorld.java]]// =====
+
+We will go through the important statements in this class, one at a time. We start with the following line.
+
+>  LatencyMonitor monitor = MonitorFactoryStaticHandle
+>    .getMonitor("HelloWorld");
+>
+
+
+
+The above line obtains a [[LatencyMonitor>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyMonitor.html]], which is the [[Epsilon>>http://www.obix-labs.com/display/jsp/technology/epsilon.jsp]] component chiefly responsible for observing application latency~-~-even when it does not appear to be referenced explicitly [[e.g. when using annotations>>Epsilon.QuickStartSpringExamplesAnnotations]]. In this example, the [[monitor>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyMonitor.html]] is obtained using the convenience class [[MonitorFactoryStaticHandle>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/MonitorFactoryStaticHandle.html]]. In this example, the [[static-handle>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/MonitorFactoryStaticHandle.html]] initialises itself from the [[default classpath location for epsilon configuration>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonConstants.html#DEFAULT_CONFIGURATION_RESOURCE_NAME]], which is [[epsilon-cfg.xml>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilon-cfg.xml]]. We will come to this file shortly, however, for now accept that this is where the [[latency bounds>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/CappedLatencyRequirement.html#getExpectedLatency()]] are defined.
+
+Each [[monitor>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyMonitor.html]] is associated to a particular [[category>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html#getWorkCategory()]] of work, and this is what is used when retrieving the [[monitor>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyMonitor.html]] from the [[static-handle>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/MonitorFactoryStaticHandle.html]]. This should not be entirely alien to those readers who are familiar with the various Java logging libraries in today's market.
+
+Once the [[monitor>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyMonitor.html]] is obtained, the following line tells it that the [[monitored task>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html#getWorkCategory()]] is about to [[start>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyMonitor.html#taskStarted()]]. Imagine this as pressing the start-button on a stop-watch.
+
+> monitor.taskStarted();
+
+
+
+Next, we intentionally create a delay of 100 milliseconds; recall earlier that the output from the highlights that a [[specified latency cap>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/CappedLatencyRequirement.html#getExpectedLatency()]] of 80 milliseconds is exceeded. This delay is placed here to ensure such a breach.
+
+> Thread.sleep(100); // pretend to do something//
+
+
+
+The application the prints out our chosen greeting //Aloha//, via the following statement.
+
+> System.out.println("Aloha -;)");
+
+
+
+Finally, it tells the [[monitor>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyMonitor.html#taskCompleted()]] that the [[task being observed>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html#getWorkCategory()]] has completed. This is analogous to pressing the stop button on a stop-watch. It is at this point that the message warning us of the breach is triggered. This message serves as a [[notification>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonAlertHandler.html]] that something has happened in relation to [[our requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] that the task [[does not exceed 80 milliseconds>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/CappedLatencyRequirement.html#getExpectedLatency()]]. Put differently, the notification tells us that the [[requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] has been breached. The [[means by which this notification>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonAlertHandler.html]] is issued is also defined in the [[epsilon configuration file //epsilon-cfg.xml//>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilon-cfg.xml]], which we examine next.
+
+
+===== //[[epsilon-cfg.xml>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilon-cfg.xml]]// =====
+
+
+The [[Epsilon configuration>>Epsilon.ConfigurationFileStructure]] defines the [[latency requirements>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] for an application, and how [[notifications related to these requirements are propagated during monitoring>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonAlertHandler.html]]. To understand the structure of this file better, let us look at the [[one>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilon-cfg.xml]] provided in this example. We examine the core elements individually, starting with the listing below.
+
+><alertHandlers>
+> <alertHandler
+>  alertHandlerId="alertLogger"
+>  className="com.obixlabs.epsilon.alert.MissedTargetAlertLogger">
+>  <parameters>
+>   <entry>
+>    <key>logLevel</key>
+>    <value>INFO</value>
+>   </entry>
+>   <entry>
+>    <key>logger.category</key>
+>    <value>Epsilon-Samples-Logger</value>
+>   </entry>
+>  </parameters>   
+> </alertHandler>
+></alertHandlers>
+
+
+
+The above element encapsulates the [[alert-handler>]] declarations for the [[Epsilon>>http://www.obix-labs.com/display/jsp/technology/epsilon.jsp]] runtime. An [[alert-handler>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonAlertHandler.html]]  is responsible for issuing notifications for unfulfilled [[latency requirements>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]]. In this case, there is only one declared handler //alertLogger//, which is of type //[[com.obixlabs.epsilon.alert.MissedTargetAlertLogger>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/alert/MissedTargetAlertLogger.html]]//. This type of [[handler>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonAlertHandler.html]] simply logs details of [[latency requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] breaches using the popular [[SLF4J>>http://www.slf4j.org/]] logging API.
+
+
+The [[configuration-file format>>Epsilon.ConfigurationFileStructure]] allows for parameters to be passed to declared [[handlers>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonAlertHandler.html]]. In this specific example, we pass information which can be used to control the logging output. The  specified parameters should be familiar to users who have used any one of the popular open-source logging frameworks which pervade today's software landscape. The first specifies the [[level>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/alert/MissedTargetLogLevel.html]]  at which message relating to [[requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] breaches should be logged. And the second specifies the category of the logger that is to be used for printing messages relating to unfulfilled [[requirements>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]].
+
+
+The [[requirements>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] are shown in the following excerpt.
+
+><latencyRequirements>
+> <cappedRequirement    
+>  workCategory="HelloWorld"
+>  expectedLatency="80">   
+>  <alertHandlerId>alertLogger</alertHandlerId>   
+> </cappedRequirement>
+></latencyRequirements>
+
+
+
+This element is used to capture the [[latency requirements>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] to be monitored by the [[Epsilon>>http://www.obix-labs.com/display/jsp/technology/epsilon.jsp]] runtime. In this example, we have only declared a single [[capped-latency requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/CappedLatencyRequirement.html]] for category (xml attribute //workCategory//) //"HelloWorld"//.  Observe that value of the //workCategory// attribute is the same as that specified in the call to obtain the [[latency-monitor>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyMonitor.html]] earlier i.e. the statement //MonitorFactoryStaticHandle.getMonitor("HelloWorld")//. This is no coincidence as the call is to obtain a [[latency-monitor>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyMonitor.html]] for this [[requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]].
+
+The other attribute in the [[requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/CappedLatencyRequirement.html#getExpectedLatency()]] declaration is //expectedLatency//. This sets [[a fixed upper bound of 80 milliseconds for the task being monitored>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html#getWorkCategory()]]. Recall that earlier in our code, we introduced a delay of 100 milliseconds to force a breach of the requirement? Thus triggering a warning that the latency had exceeded 80 milliseconds? This is the attribute that specifies the [[upper bound>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/CappedLatencyRequirement.html#getExpectedLatency()]] of 80 milliseconds.
+
+The child element in the sample [[requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] declaration is //&lt;alertHandlerId&gt;//. It is because of this that we can see a log message for the requirement-breach that we have intentionally engineered in the sample code. The value of this element instructs the [[Epsilon>>http://www.obix-labs.com/display/jsp/technology/epsilon.jsp]] runtime to issue notifications of breaches via the [[alert-handler with identifier>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonAlertHandler.html#getAlertHandlerId()]] //"alertLogger"//. Recall that such a [[handler>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonAlertHandler.html]] is declared in the //&lt;alertHandlers&gt;// section of the [[configuration file>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilon-cfg.xml]].
+
+The [[configuration-file>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilon-cfg.xml]] from this example demonstrates the basic working structure of an [[Epsilon configuration>>Epsilon.ConfigurationFileStructure]]. Put differently, we have shown that, for practical purposes, an [[Epsilon  configuration>>Epsilon.ConfigurationFileStructure]] should define at least 1 [[latency requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] and at least 1 [[alert handler>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonAlertHandler.html]] to deal with notifications issued in relation to the defined [[requirement(s)>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]]
+
+This example has demonstrated application-latency monitoring where a fixed upper bound can be defined for operation-latency. It has also relied on reading the [[Epsilon configuration>>https://www.obix-labs.com/svn/public/epsilon/trunk/sample-apps/direct-api/hello-world/src/epsilon-cfg.xml]] from the [[default location>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonConstants.html#DEFAULT_CONFIGURATION_RESOURCE_NAME]] on the application classpath. In the [[next example>>Epsilon.QuickStartDirectAPICustomInit]], we demonstrate how to override the location from which the [[Epsilon configuration>>Epsilon.ConfigurationFileStructure]] is read.
