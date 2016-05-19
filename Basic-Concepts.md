@@ -2,12 +2,12 @@
 1. [Latency](#latency)
 2. [Category](#category)
 3. [Latency Requirement](#latency-requirement)
-a. [Capped Requirement](#capped-requirement)
-b. [Statistical Requirement](#statistical-requirement)
+   1. [Capped Requirement](#capped-requirement)
+   2. [Statistical Requirement](#statistical-requirement)
 4. [Latency Monitor](#latency-monitor)
 5. [Persistence Manager](#persistence-manager)
-	a. [Default Persistence Manager](#default-persistence-manager)
-	b. [Implementing a Custom Manager](#implementing-a-custom-manager)
+   1. [Default Persistence Manager](#default-persistence-manager)
+   2. [Implementing a Custom Manager](#implementing-a-custom-manager)
 
 
 6. [Alert Handler](#alert-handler)	
