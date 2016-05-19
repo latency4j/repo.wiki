@@ -1,5 +1,5 @@
 # Table of contents
-1. [Latency]
+1. [Latency][#Latency]
 2. [Category](#Category)
 3. [Latency Requirement](#LatencyRequirement)
     1. [Sub paragraph](#subparagraph1)
