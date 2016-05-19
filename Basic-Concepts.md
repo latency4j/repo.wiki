@@ -8,10 +8,7 @@
 5. [Persistence Manager](#persistence-manager)
    1. [Default Persistence Manager](#default-persistence-manager)
    2. [Implementing a Custom Manager](#implementing-a-custom-manager)
-
-
 6. [Alert Handler](#alert-handler)	
-
 
 ###Latency
 
