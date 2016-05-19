@@ -1,3 +1,5 @@
+{:toc max_level=3 }
+
 ###Latency
 
 The [latency or duration of a task, method or operation](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) is the amount of elapsed time between its start and termination. Put differently, [latency](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) is how long it
