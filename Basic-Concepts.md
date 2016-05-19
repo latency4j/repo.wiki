@@ -1,5 +1,5 @@
 ###Latency
-
+`**x**`
 The [latency or duration of a task, method or operation](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) is the amount of elapsed time between its start and termination. Put differently, [latency](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) is how long it
 takes to do "something". The "something" in this context, can either be a method, block of code, or a series of chained method calls that form a process or operation. An example is the amount of time that elapses from the point a method is invoked to its termination.
 
