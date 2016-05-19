@@ -1,6 +1,6 @@
 In this section, we describe the various elements and attributes type that define the structure of an [Latency4J](https://github.com/latency4j/repo/wiki) configuration-file. 
 An [Latency4J](https://github.com/latency4j/repo/wiki) configuration consists of two main sections, the first encapsulating the 
-[alert-handler](http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) definitions for the runtime, and the 
+[alert-handler](http://latency4j.github.io/repo/org/latency4j/AlertHandler.html) definitions for the runtime, and the 
 second encapsulating the latency requirements to be monitored. This is evident from the top-level elements in the configuration 
 structure: `<alertHandlers>` and `<latencyRequirements>`.
 
@@ -8,7 +8,7 @@ structure: `<alertHandlers>` and `<latencyRequirements>`.
 
 Where specified, this element consists of one or more //<alertHandler>// elements, each of which should result in
 an [alert-handler](
-http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) instance
+http://latency4j.github.io/repo/org/latency4j/AlertHandler.html) instance
 when the [Latency4J runtime](https://github.com/latency4j/repo/wiki) is initialised. The following subsection
 describes the elements and attributes of which an //<alertHandler>// node is comprised.
 
@@ -17,11 +17,11 @@ describes the elements and attributes of which an //<alertHandler>// node is com
 ==== Attributes ====
 
 |=Name|=Type|=Optional|=Description |//alertHandlerId//|String|False|The [identifier of the alert-handler](
-http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html#getAlertH
+http://latency4j.github.io/repo/org/latency4j/AlertHandler.html#getAlertH
 andlerId()) instance to which the node relates. Each [handler](
-http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) declared
+http://latency4j.github.io/repo/org/latency4j/AlertHandler.html) declared
 within the configuration file is expected to have a unique identifier. |className|String|False|The type of [alert-
-handler](http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html)
+handler](http://latency4j.github.io/repo/org/latency4j/AlertHandler.html)
 to be created and initialised from the information contained in the "//<alertHandler>//" node.
 
 ==== Elements ====
@@ -29,7 +29,7 @@ to be created and initialised from the information contained in the "//<alertHan
 ===== //<parameters>// =====
 
 Encapsulates [the parameters, where relevant, with which the declared alert-handler is to be initialised](
-http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html#init()).
+http://latency4j.github.io/repo/org/latency4j/AlertHandler.html#init()).
 Where specified, this element consists of 1 or more //<entry>// elements, which in turn can consist of at most one
 //<key>// and/or a //<value>//  text nodes. **Note** that either the //<key>// or //<value>// element can be
 omitted from the entry. This enables support for //null// keys and values.
@@ -103,9 +103,9 @@ value> >      </entry> ></persistenceManagerParameters>
 ==== //<alertHandlerId>// ====
 
 Specifies an [alert-handler](
-http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) which
+http://latency4j.github.io/repo/org/latency4j/AlertHandler.html) which
 will [receive and process notifications](
-http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) related
+http://latency4j.github.io/repo/org/latency4j/AlertHandler.html) related
 to the enclosing [requirement](
 http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html). Each
 [requirement](
@@ -113,7 +113,7 @@ http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) declarati
 supports zero to many occurrences of this element. Its value must match the value of the attribute
 //"alertHandlerId"// from an [alert-handler declaration](Latency4J.ConfigurationFileStructure#H3CalertHandler3E) in
 the same configuration-file. Put differently, its value must match the [identifier](
-http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html#getAlertH
+http://latency4j.github.io/repo/org/latency4j/AlertHandler.html#getAlertH
 andlerId()) of a defined [alert-handler](Latency4J.ConfigurationFileStructure#H3CalertHandler3E)~-~-as specified by
 an [//<alertHandler>//](Latency4J.ConfigurationFileStructure#H3CalertHandler3E) element.
 
@@ -130,11 +130,11 @@ http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html) is
 expected to take. Where the [duration](
 http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) of an execution
 exceeds this limit, the [alert-handler(s)](
-http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) attached
+http://latency4j.github.io/repo/org/latency4j/AlertHandler.html) attached
 to this [requirement](
 http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html), as
 given by the element(s) //<alertHandlerId>//, will issue [a notification to indicate so](
-http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html#latencyEx
+http://latency4j.github.io/repo/org/latency4j/AlertHandler.html#latencyEx
 ceededCap(com.obixlabs.epsilon.CappedLatencyRequirement, com.obixlabs.epsilon.WorkDuration)). When not specified,
 this attribute is set to a [default value (click here for Javadoc)](
 http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#DEFAUL
