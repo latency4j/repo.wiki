@@ -1,0 +1,19 @@
+=== Latency ===
+
+The [http://latency4j.github.io/repo/org/latency4j/WorkDuration.html latency or duration of a task, method or operation] is the amount of elapsed time between its start and termination. Put differently, [http://latency4j.github.io/repo/org/latency4j/WorkDuration.html latency] is how long it takes to do “something”. The “something” in this context, can either be a method, block of code, or a series of chained method calls that form a process or operation. An example is the amount of time that elapses from the point a method is invoked to its termination.
+
+=== Category ===
+
+A [[#category|category]] (http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory–) represents an operation invocation or series of invocations that should be [[LatencyMonitor|monitored]]. It does not necessarily have to be limited to a class or a method, but it is perhaps easiest (at least at the early stages) to equate it to a [method or meta operation] (http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory–). For those familiar with any of the various logging API or frameworks, a [Latency4J category] (http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory–) is similar to that of a Logger. It is simply a means to group or associate an operation or sequence of operations under a [[#LatencyRequirement|latency requirement]], so that the they can be [[#LatencyMonitor|monitored]].
+
+=== Latency Requirement ===
+
+The term [http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html latency requirement] was chosen by the [https://github.com/latency4j/repo/wiki Latency4J] developers over SLA (Service Level Agreement) because it was deemed to be more intuitive and did not require any TLAs (Three Letter Acronyms) to make it less of a mouthful.
+
+A [http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html latency requirement] models the [[#CappedRequirements|fixed latency]] or [expected/average trend] (#StatisticalRequirements) of [[#Category|an operation]]. Put differently, a [http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html latency requirement] is the means by which developers specify how long (in milliseconds) an operation is expected to take, or the acceptable pattern for the [[#Latency|latency]] of the [[#Category|operation]]. It can also be thought of as a rule which operation [[#Latency|latency]] is expected to obey.
+
+There are two classes of requirements, namely: [[#CappedRequirements|capped or fixed cost requirements]]; and [[#StatisticalRequirements|statistical requirements]].
+
+==== Capped Requirement ====
+
+A [http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html capped requirement] specifies an [upper bound] (http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#getExpectedLatency–) for [[#Latency|operation latency]]. An [[#Category|operation]] which falls under such a [requirements](http://latency4j.github.io/repo/org
