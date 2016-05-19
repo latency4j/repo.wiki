@@ -1,3 +1,4 @@
+
 ==Default Location==
 By default, Epsilon will attempt to initialise from a file called [[//'epsilon-cfg.xml'// under the root of the application's classpath>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/EpsilonConstants.html#DEFAULT_CONFIGURATION_RESOURCE_NAME]].
 
