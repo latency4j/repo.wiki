@@ -1,7 +1,7 @@
 # Table of contents
-1. [Latency](Latency)
+1. [Latency](#Latency)
 2. [Category](#Category)
-3. [Latency Requirement](#LatencyRequirement)
+3. [Latency Requirement](#Latency Requirement)
     1. [Sub paragraph](#subparagraph1)
 3. [Another paragraph](#paragraph2)
 
