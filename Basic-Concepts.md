@@ -1,4 +1,4 @@
-# Table of Contents
+### Table of Contents
 1. [Latency](#latency)
 2. [Category](#category)
 3. [Latency Requirement](#latency-requirement)
