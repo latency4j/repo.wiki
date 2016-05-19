@@ -88,7 +88,7 @@ Implementing a custom manager is as simple as providing a class that adheres to 
 
 ###Alert Handler
 An [alert-handler](
-http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) is invoked by a [latency monitor](#HLatencyMonitor) each time a monitored [requirement](#LatencyRequirement) is
+http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) is invoked by a [latency monitor](#LatencyMonitor) each time a monitored [requirement](#LatencyRequirement) is
 breached. It is then the job of the [handler](http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) to pass
 the alert onto the end-target e.g. by sending a mail notification or by writing the alerts to a log file or
 persistent store.
