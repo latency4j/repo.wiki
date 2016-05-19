@@ -4,7 +4,7 @@ An [Latency4J](https://github.com/latency4j/repo/wiki) configuration consists of
 second encapsulating the latency requirements to be monitored. This is evident from the top-level elements in the configuration 
 structure: `<alertHandlers>` and `<latencyRequirements>`.
 
-== //<alertHandlers>// ==
+###`<alertHandlers>`
 
 Where specified, this element consists of one or more //<alertHandler>// elements, each of which should result in
 an [alert-handler](
