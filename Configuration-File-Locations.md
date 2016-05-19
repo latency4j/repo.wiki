@@ -11,5 +11,5 @@ However, bear in mind that this property will be ignored if there is a [configur
 
 ###Custom Initialisation
 Please see the example on custom initialisation in the quick-start section. These not
-only cover initialisation using the [Latency4J API](Quick-Start-Direct-API-CustomInit), but also for
+only cover initialisation using the [Latency4J API](Quick-Start-Direct-API-CustomInit), but also injection into 
 [Spring](Quick-Start-Spring-Examples-CustomInit) applications.
