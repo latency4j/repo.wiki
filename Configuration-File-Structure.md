@@ -32,6 +32,7 @@ The //<parameters>// element thus models a map, where each entry of the map cons
 
 The following listing provides an example use of the //<alertHandler>// element:
 
+`
 ><alertHandler
 >      alertHandlerId="alertLogger0"
 >      className="com.obixlabs.epsilon.alert.MissedTargetAlertLogger">
@@ -47,7 +48,7 @@ The following listing provides an example use of the //<alertHandler>// element:
 >      </parameters>  
 ></alertHandler>
 >
-
+`
 == //<latencyRequirements>// ==
 
 The fact that [[Epsilon>>http://www.obix-labs.com/display/jsp/technology/epsilon.jsp]] supports two [[requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] types is mirrored in the structure of this element in that it can consist of zero to many [[//<cappedRequirement>//>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/CappedLatencyRequirement.html]] and/or [[//<statisticalRequirement>//>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/StatisticalLatencyRequirement.html]] elements. Also, in the same way that both types of [[requirement>>http://www.obix-labs.com/technology/epsilon/javadoc/1.0.x/com/obixlabs/epsilon/LatencyRequirement.html]] share some fundamental structures, these two elements also share common attributes and sub-elements, which are described below.
