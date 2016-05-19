@@ -1,5 +1,3 @@
-{:toc max_level=3 }
-
 ###Latency
 
 The [latency or duration of a task, method or operation](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) is the amount of elapsed time between its start and termination. Put differently, [latency](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) is how long it
@@ -8,7 +6,7 @@ takes to do "something". The "something" in this context, can either be a method
 ###Category
 
 A [category]
-(http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory--) represents an operation invocation or series of invocations that should be [monitored](BasicConcepts#HLatencyMonitor). It does not necessarily have to be limited to a class or a method, but it is perhaps easiest (at least at the early stages) to equate it to a [method or meta operation] (http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory--). For those familiar with any of the various logging API or frameworks, a [Latency4J category] (http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory--) is similar to that of a Logger. It is simply a means to group or associate an operation or sequence of
+(http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory--) represents an operation invocation or series of invocations that should be [monitored](LatencyMonitor). It does not necessarily have to be limited to a class or a method, but it is perhaps easiest (at least at the early stages) to equate it to a [method or meta operation] (http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory--). For those familiar with any of the various logging API or frameworks, a [Latency4J category] (http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory--) is similar to that of a Logger. It is simply a means to group or associate an operation or sequence of
 operations under a [latency requirement](#LatencyRequirement), so that the they can be [monitored](#LatencyMonitor).
 
 ###Latency Requirement
@@ -16,7 +14,7 @@ operations under a [latency requirement](#LatencyRequirement), so that the they 
 The term [latency requirement](http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) was chosen by the [Latency4J](https://github.com/latency4j/repo/wiki) developers over SLA (Service Level Agreement) because it was deemed to be more intuitive and did not require any TLAs (Three Letter Acronyms) to make it less of a mouthful.
 
 A [latency requirement](http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) models the [fixed latency](#CappedRequirements) or [expected/average trend]
-(BasicConcepts#StatisticalRequirements) of [an operation](#Category). Put differently, a [latency requirement](http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) is the
+(#StatisticalRequirements) of [an operation](#Category). Put differently, a [latency requirement](http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) is the
 means by which developers specify how long (in milliseconds) an operation is expected to take, or the acceptable pattern for the [latency](#Latency) of the [operation](#Category). It can also be
 thought of as a rule which operation [latency](#Latency) is expected to obey.
 
@@ -42,13 +40,12 @@ are ideal for [monitoring](#LatencyMonitor) sudden, unexpected, or unusual spike
 [pre-defined number of operations](http://latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getObservationsSignificanceBarrier--) 
 in order to build an initial picture of the [average-case latency](http://latency4j.github.io/repo/org/latency4j/processing/WorkStatistics.html) for
 such [operations](#Category). Subsequent operations are used to further refine this picture, but will also trigger 
-[alerts](http://latency4j.github.io/repo/org/latency4j/EpsilonAlertHandler.html) where they do not fall within a 
+[alerts](http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) where they do not fall within a 
 [given tolerance of the long running average](http://latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getToleranceLevel--).
 
 Put more formally, [statistical requirements](http://latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html)
 work on the assumption that [operation latency](#Latency) follows a [long running pattern](http://latency4j.github.io/repo/org/latency4j/processing/WorkStatistics.html).
-Thus [alerts](http://latency4j.github.io/repo/org/latency4j/EpsilonAlertHandler.html) will only be generated where an 
-[operation's latency](#Latency) is deemed to be 
+Thus [alerts](http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) will only be generated where an [operation's latency](#Latency) is deemed to be 
 [reasonably far away](http://latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getObservationsSignificanceBarrier--) from this 
 [pattern](http://latency4j.github.io/repo/org/latency4j/processing/WorkStatistics.html).
 
@@ -57,7 +54,7 @@ A [monitor](http://latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) p
 actual work of measuring the [latency of an operation](#Latency) which falls under a  given [requirement](#LatencyRequirement). 
 Colloquially speaking, whilst a [latency requirement](#LatencyRequirement) defines what is expected to happen, 
 it is the [latency monitor](http://latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) that measures
-[duration](#Latency) and triggers an [alarm](http://latency4j.github.io/repo/org/latency4j/EpsilonAlertHandler.html) when the
+[duration](#Latency) and triggers an [alarm](http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) when the
 outcome is not as expected.
 
 As with all other aspects of the library, explicit invocation of the monitor is not required if Latency4J is
@@ -69,27 +66,21 @@ is responsible for persisting and loading historical [latency](#Latency)  data s
 lost on application failure or exit. It also makes it feasible for end-users to build custom reporting applications 
 (if they so wish) to analyse [latency](#Latency) information.
 
-The [persistence manager](
-http://latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceM
-anager.html) can be [specified in the requirement configuration, along with any parameters required for its
-initialisation](Epsilon.ConfigurationFileStructure#H3ClatencyRequirements3E). Where none is specified, the
-[default manager](#HDefaultPersistenceManager) is used.
+The [persistence manager](http://latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceManager.html) 
+can be [specified in the requirement configuration, along with any parameters required for its initialisation](ConfigurationFileStructure#LatencyRequirements). 
+Where none is specified, the [default manager](#DefaultPersistenceManager) is used.
 
-===Default Persistence Manager=== The class [//'DefaultWorkDurationPersistenceManager'//](
-http://latency4j.github.io/repo/org/latency4j/persistence/DefaultWorkDurationPersi
-stenceManager.html) serves as the default [persistence manager](
-http://latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceM
-anager.html) where none is [specified for a
-requirement](Epsilon.ConfigurationFileStructure#H3ClatencyRequirements3E). It utilises the file-system for storing
-historical [latency](#HLatency) data.
+####Default Persistence Manager
+The class [`DefaultWorkDurationPersistenceManager`](http://latency4j.github.io/repo/org/latency4j/persistence/DefaultWorkDurationPersistenceManager.html) 
+serves as the default [persistence manager](http://latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceManager.html) 
+where none is [specified for a requirement](ConfigurationFileStructure#LatencyRequirements). It utilises the file-system for storing historical [latency](#Latency) data.
 
 It supports the following configuration parameters.
 
-|=Name|=Type|=Default|=Description |//data.directory//|String (File path)|[Click here for related Javadoc](
-http://latency4j.github.io/repo/org/latency4j/persistence/DefaultWorkDurationPersi
-stenceManager.html#DATA_DIRECTORY_CONFIG_PARAM)|The directory to which [duration](
-http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) files should be
-persisted. Note that if the specified directory does not currently exist, this manager will attempt to create it.
+| Name | Type | Default | Description |
+|------|:----:|:-------:|:-----------:|
+|`data.directory`|String (File path)|[Click here for related Javadoc](http://latency4j.github.io/repo/org/latency4j/persistence/DefaultWorkDurationPersistenceManager.html#DATA_DIRECTORY_CONFIG_PARAM) | The directory to which [duration](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) files should be persisted. Note that if the specified directory does not currently exist, this manager will attempt to create it.
+
 |//max.file.bytes//|Long (Kilobytes)|[Click here for related Javadoc](
 http://latency4j.github.io/repo/org/latency4j/persistence/DefaultWorkDurationPersi
 stenceManager.html#MAX_HISTORICAL_DATA_FILESIZE_CONFIG_PARAM)|Specifies the maximum size of historical
@@ -110,11 +101,11 @@ http://latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenc
 anager.html).
 
 ==Alert Handler== An [alert-handler](
-http://latency4j.github.io/repo/org/latency4j/EpsilonAlertHandler.html) is
+http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) is
 invoked by a [latency monitor](#HLatencyMonitor) each time a monitored [requirement](#HLatencyRequirement) is
 breached. It is then the job of the [handler](
-http://latency4j.github.io/repo/org/latency4j/EpsilonAlertHandler.html) to pass
+http://latency4j.github.io/repo/org/latency4j/Latency4JAlertHandler.html) to pass
 the alert onto the end-target e.g. by sending a mail notification or by writing the alerts to a log file or
 persistent store.
 
-For more details of the [alert-handlers packaged in the library, click here](Epsilon.AlertHandlers).
+For more details of the [alert-handlers packaged in the library, click here](AlertHandlers).
