@@ -80,20 +80,7 @@ It supports the following configuration parameters.
 | Name | Type | Default | Description |
 |------|:----:|:-------:|:-----------:|
 |`data.directory`|String (File path)|[Click here for related Javadoc](http://latency4j.github.io/repo/org/latency4j/persistence/DefaultWorkDurationPersistenceManager.html#DATA_DIRECTORY_CONFIG_PARAM) | The directory to which [duration](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) files should be persisted. Note that if the specified directory does not currently exist, this manager will attempt to create it.
-
-|//max.file.bytes//|Long (Kilobytes)|[Click here for related Javadoc](
-http://latency4j.github.io/repo/org/latency4j/persistence/DefaultWorkDurationPersi
-stenceManager.html#MAX_HISTORICAL_DATA_FILESIZE_CONFIG_PARAM)|Specifies the maximum size of historical
-[duration](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html)
-files. When a [duration](
-http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) file exceeds
-this size, it is deleted so that the history can be rebuilt.
-
-It is important to note that historical [duration](#HLatency) files can be deleted in order to refresh or remove
-stale [statistics](
-http://latency4j.github.io/repo/org/latency4j/processing/WorkStatistics.html).
-This can be useful after a major code refactoring, hardware upgrade or significant change in application data.
-Essentially, this is recommended each time there is a change that could significantly affect system performance.
+|`max.file.bytes`|Long (Kilobytes)|[Click here for related Javadoc](http://latency4j.github.io/repo/org/latency4j/persistence/DefaultWorkDurationPersistenceManager.html#MAX_HISTORICAL_DATA_FILESIZE_CONFIG_PARAM) | Specifies the maximum size of historical [duration](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) files. When a [duration](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) file exceeds this size, it is deleted so that the history can be rebuilt. It is important to note that historical [duration](#Latency) files can be deleted in order to refresh or remove stale [statistics](http://latency4j.github.io/repo/org/latency4j/processing/WorkStatistics.html). This can be useful after a major code refactoring, hardware upgrade or significant change in application data. Essentially, this is recommended each time there is a change that could significantly affect system performance.
 
 ===Implementing a Custom Manager=== Implementing a custom manager is as simple as providing a class that adheres to
 the interface [//com.obixlabs.epsilon.persistence.WorkDurationPersistenceManager//](
