@@ -15,14 +15,14 @@ The term [latency requirement](http://latency4j.github.io/repo/org/latency4j/Lat
 
 A [latency requirement](http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) models the [fixed latency](BasicConcepts#CappedRequirements) or [expected/average trend]
 (BasicConcepts#StatisticalRequirements) of [an operation](BasicConcepts#Category). Put differently, a [latency requirement](http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) is the
-means by which developers specify how long (in milliseconds) an operation is expected to take, or the acceptable pattern for the [latency][] of the [operation](BasicConcepts#Category). It can also be
-thought of as a rule which operation [latency][] is expected to obey.
+means by which developers specify how long (in milliseconds) an operation is expected to take, or the acceptable pattern for the [latency] of the [operation](BasicConcepts#Category). It can also be
+thought of as a rule which operation [latency] is expected to obey.
 
 There are two classes of requirements, namely: [capped or fixed cost requirements](BasicConcepts#CappedRequirements); and [statistical requirements](BasicConcepts#StatisticalRequirements).
 
 ####Capped Requirement
 
-A [capped requirement](http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html) specifies an [upper bound] (http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#getExpectedLatency--) for [operation latency][latency]. 
+A [capped requirement](http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html) specifies an [upper bound] (http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#getExpectedLatency--) for [operation latency](#latency).
 An [[operation>>#HCategory]] which falls under such a
 [[requirements>>
 http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#getExp
