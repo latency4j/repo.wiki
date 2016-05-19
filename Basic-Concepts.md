@@ -1,4 +1,4 @@
-###Latency [latency]
+###Latency
 
 The [latency or duration of a task, method or operation](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) is the amount of elapsed time between its start and termination. Put differently, [latency](http://latency4j.github.io/repo/org/latency4j/WorkDuration.html) is how long it
 takes to do "something". The "something" in this context, can either be a method, block of code, or a series of chained method calls that form a process or operation. An example is the amount of time that elapses from the point a method is invoked to its termination.
@@ -15,8 +15,8 @@ The term [latency requirement](http://latency4j.github.io/repo/org/latency4j/Lat
 
 A [latency requirement](http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) models the [fixed latency](BasicConcepts#CappedRequirements) or [expected/average trend]
 (BasicConcepts#StatisticalRequirements) of [an operation](BasicConcepts#Category). Put differently, a [latency requirement](http://latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) is the
-means by which developers specify how long (in milliseconds) an operation is expected to take, or the acceptable pattern for the [latency] of the [operation](BasicConcepts#Category). It can also be
-thought of as a rule which operation [latency] is expected to obey.
+means by which developers specify how long (in milliseconds) an operation is expected to take, or the acceptable pattern for the [latency](#Latency) of the [operation](BasicConcepts#Category). It can also be
+thought of as a rule which operation [latency](#Latency) is expected to obey.
 
 There are two classes of requirements, namely: [capped or fixed cost requirements](BasicConcepts#CappedRequirements); and [statistical requirements](BasicConcepts#StatisticalRequirements).
 
