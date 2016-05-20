@@ -4,27 +4,27 @@ An [Latency4J](https:`github.com/latency4j/repo/wiki) configuration consists of 
 second encapsulating the latency requirements to be monitored. This is evident from the top-level elements in the configuration 
 structure: `<alertHandlers>` and `<latencyRequirements>`.
 
-###`<alertHandlers>`
+##`<alertHandlers>`
 
 Where specified, this element consists of one or more `<alertHandler>` elements, each of which should result in
 an [alert-handler](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html) instance
 when the [Latency4J runtime](https:`github.com/latency4j/repo/wiki) is initialised. The following subsection
 describes the elements and attributes of which an `<alertHandler>` node is comprised.
 
-#####`<alertHandler>` 
+####`<alertHandler>` 
 
-######Attributes
+#####Attributes
 
 |Name|Type|Optional|Description|
 |------|:----:|:-------:|:-----------|
-|`alertHandlerId`|String|False|The [identifier of the alert-handler](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#getAlertHandlerId()) instance to which the node relates. Each [handler](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html) declared within the configuration file is expected to have a unique identifier.
+|`alertHandlerId`|String|False|The [identifier of the alert-handler](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#getAlertHandlerId--) instance to which the node relates. Each [handler](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html) declared within the configuration file is expected to have a unique identifier.
 |className|String|False|The type of [alert-handler](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html) to be created and initialised from the information contained in the `<alertHandler>` node.
 
-######Elements
-#######`<parameters>`
+#####Elements
+######`<parameters>`
 
 Encapsulates [the parameters, where relevant, with which the declared alert-handler is to be initialised](
-http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#init()).
+http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#init--).
 Where specified, this element consists of 1 or more `<entry>` elements, which in turn can consist of at most one
 `<key>` and/or a `<value>`  text nodes. **Note** that either the `<key>` or `<value>` element can be
 omitted from the entry. This enables support for `null` keys and values.
@@ -33,95 +33,87 @@ The `<parameters>` element thus models a map, where each entry of the map consis
 either the key or value can be `null`. However, note that the value of `<key> elements should be unique within
 the context of the enclosing `<parameters>` node.`
 
-######Example
+**Example**
 
 The following listing provides an example use of the `<alertHandler>` element:
 
-` <alertHandler alertHandlerId="alertLogger0" className="com.obixlabs.epsilon.alert.MissedTargetAlertLogger">
-<parameters> <entry> <key>logLevel</key> <value>INFO</value> </entry> <entry> <key>logger.category</key>
-<value>Latency4J-Test-Logger</value> </entry> </parameters> </alertHandler> `
+` 
+	<alertHandler alertHandlerId="alertLogger0" className="org.latency4j.alert.MissedTargetAlertLogger">
+		<parameters> 
+			<entry> 
+				<key>logLevel</key>
+				<value>INFO</value> 
+			</entry> 
+			<entry> 
+				<key>logger.category</key>
+				<value>Latency4J-Test-Logger</value>
+			</entry>
+		</parameters> 
+	</alertHandler> 
+`
 
-== `<latencyRequirements>` ==
+##`<latencyRequirements>`
 
-The fact that [Latency4J](https:`github.com/latency4j/repo/wiki) supports two [requirement](
-http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) types is
-mirrored in the structure of this element in that it can consist of zero to many [`<cappedRequirement>`](
-http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html) and/
-or [`<statisticalRequirement>`](
-http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html)
-elements. Also, in the same way that both types of [requirement](
-http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) share some
-fundamental structures, these two elements also share common attributes and sub-elements, which are described
-below.
+The structure of this element mirrors the two types of [latency requirement](http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) 
+supported by [Latency4J](https:`github.com/latency4j/repo/wiki), in that it can consist of zero to many 
+[`<cappedRequirement>`](http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html) 
+and/or [`<statisticalRequirement>`](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html)
+elements. Also, in the same way that both types of [requirement](http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) share some
+fundamental structures, these two elements also share common attributes and sub-elements, which are described below.
 
-=== Common Attributes ===
+###Common Attributes
+|Name|Type|Optional|Description|
+|------|:----:|:-------:|:-----------|
+|`ignoreErrors`|Boolean|True|When set to `true`, [monitors](http:`latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) of the defined requirement will not issue notifications for exceptions or abnormal terminations of monitored operations.
+|`persistenceManagerClass`|Java class name (String)|True|The fully qualified class-name of the [persistence manager](http:`latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceManager.html) that will be used to persist the [duration](http:`latency4j.github.io/repo/org/latency4j/WorkDuration.html) of [operations](http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory--) covered by the [requirement](http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html).
+|`workCategory`|String|False|The [category](http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCategory--) of work/operations/tasks to which the [requirement](http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) is associated.
 
-|=Name|=Type|=Optional|=Description |`ignoreErrors`|Boolean|True|When set to `true`, [monitors](
-http:`latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) of the defined
-requirement will not issue notifications for exceptions or abnormal terminations of monitored operations. |`
-persistenceManagerClass`|Java class name (String)|True|The fully qualified class-name of the [persistence manager]
-(
-http:`latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceM
-anager.html) that will be used to persist the [duration](
-http:`latency4j.github.io/repo/org/latency4j/WorkDuration.html) of [operations](
-http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCateg
-ory()) covered by the [requirement](
-http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html). |`
-workCategory`|String|False|The [category](
-http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html#getWorkCateg
-ory()) of work/operations/tasks to which the [requirement](
-http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) is
-associated.
+###Common Elements
 
-=== Common Elements ===
+####`<persistenceManagerParameters>`
 
-###### `<persistenceManagerParameters>` ######
+An optional element which encapsulates the 
+[parameters map with which the persistence manager](http:`latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceManager.html), 
+as specified by the value of the attribute `persistenceManagerClass`, will be initialised. 
+This element is applicable where the specified 
+[persistence manager](http:`latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceManager.html) 
+supports or requires configuration parameters.
 
-An optional element which encapsulates the [parameters map with which the persistence manager](
-http:`latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceM
-anager.html), as specified by the value of the attribute `persistenceManagerClass`, will be initialised. This
-element is applicable where the specified [persistence manager](
-http:`latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceM
-anager.html) supports or requires configuration parameters.
-
-This element is identical in structure to the [`<parameters>`]
-(Latency4J.ConfigurationFileStructure#H3Cparameters3E) element described earlier. It too consists of 1 or more `
-<entry>` elements, which in turn can consist of at most one `<key>` and/or a `<value>`  text nodes. Also,
-either the `<key>` or `<value>` element can be omitted from the `<entry>`. This enables support for `null`
-map keys and values.
+This element is identical in structure to the [`<parameters>`](#`<parameters>`) element described earlier. 
+It too consists of 1 or more `<entry>` elements, which in turn can consist of at most one `<key>` 
+and/or a `<value>`  text nodes. Also, either the `<key>` or `<value>` element can be omitted from the `<entry>`.
+This enables support for `null` map keys and values.
 
 The following listing provides an example of this element.
 
-><persistenceManagerParameters> >      <entry> >            <key>max.file.bytes</key> >            <value>2000000</
-value> >      </entry> ></persistenceManagerParameters>
+` 
+<persistenceManagerParameters>
+	<entry>
+		<key>max.file.bytes</key>
+		<value>2000000</value>
+	</entry>
+</persistenceManagerParameters>
 
-###### `<alertHandlerId>` ######
+####`<alertHandlerId>`
 
-Specifies an [alert-handler](
-http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html) which
-will [receive and process notifications](
-http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html) related
-to the enclosing [requirement](
-http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html). Each
-[requirement](
-http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) declaration
+Specifies an [alert-handler](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html) which
+will [receive and process notifications](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html) related
+to the enclosing [requirement](http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html). 
+Each [requirement](http:`latency4j.github.io/repo/org/latency4j/LatencyRequirement.html) declaration
 supports zero to many occurrences of this element. Its value must match the value of the attribute
-`"alertHandlerId"` from an [alert-handler declaration](Latency4J.ConfigurationFileStructure#H3CalertHandler3E) in
-the same configuration-file. Put differently, its value must match the [identifier](
-http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#getAlertH
-andlerId()) of a defined [alert-handler](Latency4J.ConfigurationFileStructure#H3CalertHandler3E)~-~-as specified by
-an [`<alertHandler>`](Latency4J.ConfigurationFileStructure#H3CalertHandler3E) element.
+`"alertHandlerId"` from an [alert-handler declaration](#`<alertHandler>`) in
+the same configuration-file. Put differently, its value must match the 
+[identifier](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#getAlertHandlerId--) of a defined [alert-handler](Latency4J.ConfigurationFileStructure#H3CalertHandler3E)~-~-as specified by
+an [`<alertHandler>`](#`<alertHandler>`) element.
 
-=== `<cappedRequirement>` ===
+###Elements used to define Requirements
 
-Defines a [capped requirement](
-http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html). In
-addition to the [common attribute set](Latency4J.ConfigurationFileStructure#HCommonAttributes) defined above, this
-element also supports an `"expectedLatency"` attribute. This specifies the [maximum amount of time (in
-milliseconds)](
-http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#getExp
-ectedLatency()) that a unit of execution falling under the [requirement](
-http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html) is
+####`<cappedRequirement>`
+Defines a [capped requirement](http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html). 
+In addition to the [common attribute set](Latency4J.ConfigurationFileStructure#HCommonAttributes) defined above, 
+this element also supports an `"expectedLatency"` attribute. This specifies the 
+[maximum amount of time (inmilliseconds)](http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#getExpectedLatency--) 
+that a unit of execution falling under the [requirement](http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html) is
 expected to take. Where the [duration](
 http:`latency4j.github.io/repo/org/latency4j/WorkDuration.html) of an execution
 exceeds this limit, the [alert-handler(s)](
@@ -130,7 +122,7 @@ to this [requirement](
 http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html), as
 given by the element(s) `<alertHandlerId>`, will issue [a notification to indicate so](
 http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#latencyEx
-ceededCap(com.obixlabs.epsilon.CappedLatencyRequirement, com.obixlabs.epsilon.WorkDuration)). When not specified,
+ceededCap(org.latency4j.CappedLatencyRequirement, org.latency4j.WorkDuration)). When not specified,
 this attribute is set to a [default value (click here for Javadoc)](
 http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#DEFAUL
 T_EXPECTED_LATENCY).
@@ -138,7 +130,7 @@ T_EXPECTED_LATENCY).
 ###### Example ######
 
 ><cappedRequirement >      workCategory="fixedRequirement0" ignoreErrors="false" >      expectedLatency="1" >
-persistenceManagerClass="com.obixlabs.epsilon.persistence.DefaultWorkDurationPersistenceManager"> >
+persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager"> >
 <persistenceManagerParameters> >            <entry> >                  <key>max.file.bytes</key> >
 <value>2000000</value> >            </entry> >      </persistenceManagerParameters> >
 <alertHandlerId>alertLogger0</alertHandlerId> ></cappedRequirement>
@@ -154,7 +146,7 @@ previously, this element also supports the following optional attributes.
 http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#D
 EFAULT_SIGNIFICANCE_BARRIER)|The [number of invocations/observations](
 http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#g
-etObservationsSignificanceBarrier()) with which [monitors](
+etObservationsSignificanceBarrier--) with which [monitors](
 http:`latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) of the
 [requirement](
 http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html)
@@ -162,7 +154,7 @@ are to be calibrated. |`toleranceLevel`|Float|[Click here for Javadoc](
 http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#D
 EFAULT_TOLERANCE)|The [tolerance level](
 http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#g
-etToleranceLevel()) within which operation [execution times](
+etToleranceLevel--) within which operation [execution times](
 http:`latency4j.github.io/repo/org/latency4j/WorkDuration.html) must fall in
 order not to be in breach of the [requirement](
 http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html).
@@ -172,7 +164,7 @@ on.
 
 ######Example###### ><statisticalRequirement >      workCategory="statsRequirement0" >      ignoreErrors="false" >
 observationsSignificanceBarrier="5" >      toleranceLevel="0.1" >
-persistenceManagerClass="com.obixlabs.epsilon.persistence.DefaultWorkDurationPersistenceManager"> > >
+persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager"> > >
 <persistenceManagerParameters> >            <entry> >                  <key>max.file.bytes</key> >
 <value>2000000</value> >            </entry> >      </persistenceManagerParameters> > >
 <alertHandlerId>alertLogger0</alertHandlerId> ></statisticalRequirement>
