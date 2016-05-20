@@ -37,20 +37,18 @@ the context of the enclosing `<parameters>` node.`
 
 The following listing provides an example use of the `<alertHandler>` element:
 
-` 
-	<alertHandler alertHandlerId="alertLogger0" className="org.latency4j.alert.MissedTargetAlertLogger">
-		<parameters> 
-			<entry> 
-				<key>logLevel</key>
-				<value>INFO</value> 
-			</entry> 
-			<entry> 
-				<key>logger.category</key>
-				<value>Latency4J-Test-Logger</value>
-			</entry>
-		</parameters> 
-	</alertHandler> 
-`
+`<alertHandler alertHandlerId="alertLogger0" className="org.latency4j.alert.MissedTargetAlertLogger">`
+	`<parameters>`
+		`<entry>`
+			`<key>logLevel</key>`
+			`<value>INFO</value>`
+		`</entry>`
+		`<entry>`
+			`<key>logger.category</key>`
+			`<value>Latency4J-Test-Logger</value>`
+		`</entry>`
+	`</parameters>`
+`</alertHandler>`
 
 ##`<latencyRequirements>`
 
