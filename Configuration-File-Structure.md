@@ -125,7 +125,7 @@ When not specified, this attribute is set to a [default value (click here for Ja
 **Example**
 
 ```
-<cappedRequirement 	workCategory="fixedRequirement0" 
+<cappedRequirement      workCategory="fixedRequirement0" 
                         ignoreErrors="false" 
                         expectedLatency="1" 
                         persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager">
