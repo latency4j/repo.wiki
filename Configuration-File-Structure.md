@@ -145,7 +145,7 @@ Used to define a [statistical requirement](http:latency4j.github.io/repo/org/lat
 In addition to the [common attribute set](#common-attributes) specified previously, this element also supports the following optional attributes.
 
 |Name|Type|Default Value|Description|
-|------|:----:|:-------|:-----------|
+|------|:----:|:------------:|:----------------|
 |`observationsSignificanceBarrier`|Integer|[Click here for Javadoc](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#DEFAULT_SIGNIFICANCE_BARRIER)|The [number of invocations/observations](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getObservationsSignificanceBarrier--) with which [monitors](http:`latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) of the [requirement](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html) are to be calibrated.
 
 
