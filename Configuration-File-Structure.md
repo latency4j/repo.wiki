@@ -13,7 +13,7 @@ structure: `<alertHandlers>` and `<latencyRequirements>`.
 	2. [Requirement Types](#requirement-types)
 		1. [`<cappedRequirement>`](#user-content-cappedrequirement)
 		2. [`<statisticalRequirement>`](#user-content-statisticalrequirement)
-
+4. [Sample File](#sample-file)
 
 ####`<latency4j>`
 This is the root element of the [Latency4J](http://github.com/latency4j/repo/wiki) configuration.
@@ -183,4 +183,42 @@ In addition to the [common attribute set](#common-attributes) specified previous
 	</persistenceManagerParameters>
 	<alertHandlerId>alertLogger0</alertHandlerId>
 </statisticalRequirement>
+```
+
+####Sample File
+```
+<latency4j    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:noNamespaceSchemaLocation="latency4j.xsd">
+         <alertHandlers>
+                  <alertHandler 
+                           alertHandlerId="alertLogger" 
+                           className="org.latency4j.alert.MissedTargetAlertLogger">
+                           <parameters>
+                                    <entry>
+                                             <key>logLevel</key>
+                                             <value>INFO</value>
+                                    </entry>
+                                    <entry>
+                                             <key>logger.category</key>
+                                             <value>Latency4J-AOP-Sample-Logger</value>
+                                    </entry>
+                           </parameters>			
+                  </alertHandler>
+         </alertHandlers>
+	
+         <latencyRequirements>	
+                  <cappedRequirement 			
+                           workCategory="SampleCappedRequirement"
+                           expectedLatency="80">			
+                           <alertHandlerId>alertLogger</alertHandlerId>			
+                  </cappedRequirement>
+                  <statisticalRequirement 			
+                           workCategory="SampleStatsRequirement" 
+                           ignoreErrors="false"
+                           observationsSignificanceBarrier="5"
+                           toleranceLevel="0.1">			
+                           <alertHandlerId>alertLogger</alertHandlerId>
+                  </statisticalRequirement>                  
+         </latencyRequirements>
+</latency4j>
 ```
