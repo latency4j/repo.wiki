@@ -79,7 +79,7 @@ This element is applicable where the specified
 [persistence manager](http://latency4j.github.io/repo/org/latency4j/persistence/WorkDurationPersistenceManager.html) 
 supports or requires configuration parameters.
 
-This element is identical in structure to the [`<parameters>`](#`<parameters>`) element described earlier. 
+This element is identical in structure to the [`<parameters>`](#attributes) element described earlier. 
 It too consists of 1 or more `<entry>` elements, which in turn can consist of at most one `<key>` 
 and/or a `<value>`  text nodes. Also, either the `<key>` or `<value>` element can be omitted from the `<entry>`.
 This enables support for `null` map keys and values.
