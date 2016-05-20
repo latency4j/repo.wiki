@@ -146,7 +146,7 @@ In addition to the [common attribute set](#common-attributes) specified previous
 
 |Name|Type|Default Value|Description|
 |------|:----:|:------------:|:----------------|
-|`observationsSignificanceBarrier`|Integer|X|X
+|`observationsSignificanceBarrier`|Integer|X|The [number of invocations/observations](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getObservationsSignificanceBarrier--) with which [monitors](http:`latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) of the [requirement](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html) are to be calibrated.
 
 
 **Example**
