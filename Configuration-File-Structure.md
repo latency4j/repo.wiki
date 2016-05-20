@@ -86,13 +86,14 @@ This enables support for `null` map keys and values.
 
 The following listing provides an example of this element.
 
-` 
+``` 
 <persistenceManagerParameters>
 	<entry>
 		<key>max.file.bytes</key>
 		<value>2000000</value>
 	</entry>
 </persistenceManagerParameters>
+```
 
 ####`<alertHandlerId>`
 
@@ -103,7 +104,7 @@ Each [requirement](http:`latency4j.github.io/repo/org/latency4j/LatencyRequireme
 supports zero to many occurrences of this element. Its value must match the value of the attribute
 `"alertHandlerId"` from an [alert-handler declaration](#`<alertHandler>`) in
 the same configuration-file. Put differently, its value must match the 
-[identifier](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#getAlertHandlerId--) of a defined [alert-handler](Latency4J.ConfigurationFileStructure#H3CalertHandler3E)~-~-as specified by
+[identifier](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#getAlertHandlerId--) of a defined [alert-handler](Latency4J.ConfigurationFileStructure#H3CalertHandler3E)--as specified by
 an [`<alertHandler>`](#`<alertHandler>`) element.
 
 ###Elements used to define Requirements
@@ -114,57 +115,53 @@ In addition to the [common attribute set](Latency4J.ConfigurationFileStructure#H
 this element also supports an `"expectedLatency"` attribute. This specifies the 
 [maximum amount of time (inmilliseconds)](http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#getExpectedLatency--) 
 that a unit of execution falling under the [requirement](http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html) is
-expected to take. Where the [duration](
-http:`latency4j.github.io/repo/org/latency4j/WorkDuration.html) of an execution
-exceeds this limit, the [alert-handler(s)](
-http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html) attached
-to this [requirement](
-http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html), as
-given by the element(s) `<alertHandlerId>`, will issue [a notification to indicate so](
-http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#latencyEx
-ceededCap(org.latency4j.CappedLatencyRequirement, org.latency4j.WorkDuration)). When not specified,
-this attribute is set to a [default value (click here for Javadoc)](
-http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#DEFAUL
-T_EXPECTED_LATENCY).
+expected to take. Where the [duration](http:`latency4j.github.io/repo/org/latency4j/WorkDuration.html) of an execution
+exceeds this limit, the [alert-handler(s)](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html) attached
+to this [requirement](http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html), as
+given by the element(s) `<alertHandlerId>`, will issue 
+[a notification to indicate so](http:`latency4j.github.io/repo/org/latency4j/AlertHandler.html#latencyExceededCap(org.latency4j.CappedLatencyRequirement, org.latency4j.WorkDuration)). 
+When not specified, this attribute is set to a [default value (click here for Javadoc)](http:`latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html#DEFAULT_EXPECTED_LATENCY).
 
-###### Example ######
+**Example**
 
-><cappedRequirement >      workCategory="fixedRequirement0" ignoreErrors="false" >      expectedLatency="1" >
-persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager"> >
-<persistenceManagerParameters> >            <entry> >                  <key>max.file.bytes</key> >
-<value>2000000</value> >            </entry> >      </persistenceManagerParameters> >
-<alertHandlerId>alertLogger0</alertHandlerId> ></cappedRequirement>
+```
+<cappedRequirement 	workCategory="fixedRequirement0" 
+			ignoreErrors="false" 
+			expectedLatency="1" 
+			persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager">
+	<persistenceManagerParameters>
+		<entry>
+			<key>max.file.bytes</key>
+			<value>2000000</value>
+		</entry>
+	</persistenceManagerParameters>
+	<alertHandlerId>alertLogger0</alertHandlerId>
+</cappedRequirement>
+```
 
-=== <statisticalRequirement> ===
+####`<statisticalRequirement>`
 
-Used to define a [statistical requirement](
-http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html).
-In addition to the [common attribute set](Latency4J.ConfigurationFileStructure#HCommonAttributes) specified
-previously, this element also supports the following optional attributes.
+Used to define a [statistical requirement](http:latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html).
+In addition to the [common attribute set](#common-attributes) specified previously, this element also supports the following optional attributes.
 
-|=Name|=Type|=Default Value|=Description |`observationsSignificanceBarrier`|Integer|[Click here for Javadoc](
-http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#D
-EFAULT_SIGNIFICANCE_BARRIER)|The [number of invocations/observations](
-http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#g
-etObservationsSignificanceBarrier--) with which [monitors](
-http:`latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) of the
-[requirement](
-http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html)
-are to be calibrated. |`toleranceLevel`|Float|[Click here for Javadoc](
-http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#D
-EFAULT_TOLERANCE)|The [tolerance level](
-http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#g
-etToleranceLevel--) within which operation [execution times](
-http:`latency4j.github.io/repo/org/latency4j/WorkDuration.html) must fall in
-order not to be in breach of the [requirement](
-http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html).
-The specified value is internally multiplied by 100 in order to convert it to a percentage. Therefore a value of
-`0.1 ` translates to a tolerance of `10%`, and a value of `0.175` translates to a `17.5%` tolerance, and so
-on.
+|Name|Type|Default Value|Description|
+|------|:----:|:-------:|:-----------|
+|`observationsSignificanceBarrier`|Integer|[Click here for Javadoc](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#DEFAULT_SIGNIFICANCE_BARRIER)|The [number of invocations/observations](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getObservationsSignificanceBarrier--) with which [monitors](http:`latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) of the [requirement](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html) are to be calibrated.
+|`toleranceLevel`|Float|[Click here for Javadoc](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#DEFAULT_TOLERANCE)|The [tolerance level](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getToleranceLevel--) within which operation [execution times](http:`latency4j.github.io/repo/org/latency4j/WorkDuration.html) must fall in order not to be in breach of the [requirement](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html). The specified value is internally multiplied by 100 in order to convert it to a percentage. Therefore a value of `0.1 ` translates to a tolerance of `10%`, and a value of `0.175` translates to a `17.5%` tolerance, and so on.
 
-######Example###### ><statisticalRequirement >      workCategory="statsRequirement0" >      ignoreErrors="false" >
-observationsSignificanceBarrier="5" >      toleranceLevel="0.1" >
-persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager"> > >
-<persistenceManagerParameters> >            <entry> >                  <key>max.file.bytes</key> >
-<value>2000000</value> >            </entry> >      </persistenceManagerParameters> > >
-<alertHandlerId>alertLogger0</alertHandlerId> ></statisticalRequirement>
+**Example**
+```
+<statisticalRequirement	workCategory="statsRequirement0" 
+			ignoreErrors="false"
+			observationsSignificanceBarrier="5" 
+			toleranceLevel="0.1"
+			persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager">
+	<persistenceManagerParameters>
+		<entry>
+			<key>max.file.bytes</key>
+			<value>2000000</value>
+		</entry>
+	</persistenceManagerParameters>
+	<alertHandlerId>alertLogger0</alertHandlerId>
+</statisticalRequirement>
+```
