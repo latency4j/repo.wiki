@@ -1,3 +1,5 @@
+[Test](#user-content-alerthandlers)
+
 In this section, we describe the various elements and attributes type that define the structure of an [Latency4J](http://github.com/latency4j/repo/wiki) configuration-file. 
 An [Latency4J](http://github.com/latency4j/repo/wiki) configuration consists of two main sections, the first encapsulating the 
 [alert-handler](http://latency4j.github.io/repo/org/latency4j/AlertHandler.html) definitions for the runtime, and the 
