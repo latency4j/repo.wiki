@@ -126,9 +126,9 @@ When not specified, this attribute is set to a [default value (click here for Ja
 
 ```
 <cappedRequirement 	workCategory="fixedRequirement0" 
-			ignoreErrors="false" 
-			expectedLatency="1" 
-			persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager">
+                        ignoreErrors="false" 
+                        expectedLatency="1" 
+                        persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager">
 	<persistenceManagerParameters>
 		<entry>
 			<key>max.file.bytes</key>
@@ -145,17 +145,17 @@ Used to define a [statistical requirement](http:latency4j.github.io/repo/org/lat
 In addition to the [common attribute set](#common-attributes) specified previously, this element also supports the following optional attributes.
 
 |Name|Type|Default Value|Description|
-|------|:----:|:-------:|:-----------|
-|`observationsSignificanceBarrier`|Integer|[Click here for Javadoc](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#DEFAULT_SIGNIFICANCE_BARRIER)|The [number of invocations/observations](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getObservationsSignificanceBarrier--) with which [monitors](http:`latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) of the [requirement](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html) are to be calibrated.
-|`toleranceLevel`|Float|[Click here for Javadoc](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#DEFAULT_TOLERANCE)|The [tolerance level](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getToleranceLevel--) within which operation [execution times](http:`latency4j.github.io/repo/org/latency4j/WorkDuration.html) must fall in order not to be in breach of the [requirement](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html). The specified value is internally multiplied by 100 in order to convert it to a percentage. Therefore a value of `0.1 ` translates to a tolerance of `10%`, and a value of `0.175` translates to a `17.5%` tolerance, and so on.
+|------|:----:|:-------|:-----------|
+|`observationsSignificanceBarrier`|Integer|[Click here for Javadoc](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#DEFAULT_SIGNIFICANCE_BARRIER) | The [number of invocations/observations](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getObservationsSignificanceBarrier--) with which [monitors](http:`latency4j.github.io/repo/org/latency4j/LatencyMonitor.html) of the [requirement](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html) are to be calibrated.
+|`toleranceLevel`|Float|[Click here for Javadoc](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#DEFAULT_TOLERANCE) | The [tolerance level](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html#getToleranceLevel--) within which operation [execution times](http:`latency4j.github.io/repo/org/latency4j/WorkDuration.html) must fall in order not to be in breach of the [requirement](http:`latency4j.github.io/repo/org/latency4j/StatisticalLatencyRequirement.html). The specified value is internally multiplied by 100 in order to convert it to a percentage. Therefore a value of `0.1 ` translates to a tolerance of `10%`, and a value of `0.175` translates to a `17.5%` tolerance, and so on.
 
 **Example**
 ```
 <statisticalRequirement	workCategory="statsRequirement0" 
-			ignoreErrors="false"
-			observationsSignificanceBarrier="5" 
-			toleranceLevel="0.1"
-			persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager">
+                        ignoreErrors="false"
+                        observationsSignificanceBarrier="5" 
+                        toleranceLevel="0.1"
+                        persistenceManagerClass="org.latency4j.persistence.DefaultWorkDurationPersistenceManager">
 	<persistenceManagerParameters>
 		<entry>
 			<key>max.file.bytes</key>
