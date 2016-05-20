@@ -5,13 +5,23 @@ second encapsulating the latency requirements to be monitored. This is evident f
 structure: `<alertHandlers>` and `<latencyRequirements>`.
 
 ### Outline
-1. [<`alertHandlers>`](#user-content-alerthandlers)
+1. [`<latency4j>`](#user-content-latency4j)
+2. [`<alertHandlers>`](#user-content-alerthandlers)
 	1. [`<alertHandler>`](#user-content-alerthandlers)
-2. [`<latencyRequirements>`](#user-content-latencyrequirements)
+3. [`<latencyRequirements>`](#user-content-latencyrequirements)
 	1. [Common Elements](#common-elements)
 	2. [Requirement Types](#requirement-types)
 		1. [`<cappedRequirement>`](#user-content-cappedrequirement)
 		2. [`<statisticalRequirement>`](#user-content-statisticalrequirement)
+
+
+####`<latency4j>`
+This is the root element of the [Latency4J](http://github.com/latency4j/repo/wiki) configuration.
+
+```
+<latency4j	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:noNamespaceSchemaLocation="latency4j.xsd">
+```
 
 ####`<alertHandlers>`
 
