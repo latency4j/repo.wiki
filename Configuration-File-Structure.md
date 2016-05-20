@@ -1,3 +1,13 @@
+### Table of Contents
+1. [<alertHandlers>](#user-content-alerthandlers)
+	1. [<alertHandler>](#user-content-alerthandlers)
+2. [<latencyRequirements>](#user-content-latencyrequirements)
+	1. [Common Elements](#common-elements)
+	2. [Requirement Types](#requirement-types)
+		1. [<cappedRequirement>](#user-content-cappedrequirement)
+		2. [<statisticalRequirement>](#user-content-statisticalrequirement)
+
+####Latency4J Configuration
 In this section, we describe the various elements and attributes type that define the structure of an [Latency4J](http://github.com/latency4j/repo/wiki) configuration-file. 
 An [Latency4J](http://github.com/latency4j/repo/wiki) configuration consists of two main sections, the first encapsulating the 
 [alert-handler](http://latency4j.github.io/repo/org/latency4j/AlertHandler.html) definitions for the runtime, and the 
@@ -107,7 +117,7 @@ the same configuration-file. Put differently, its value must match the
 [identifier](http://latency4j.github.io/repo/org/latency4j/AlertHandler.html#getAlertHandlerId--) of a defined [alert-handler](Latency4J.ConfigurationFileStructure#H3CalertHandler3E)--as specified by
 an [`<alertHandler>`](#`<alertHandler>`) element.
 
-#####Elements used to define Requirements
+#####Requirement Types
 
 ######`<cappedRequirement>`
 Defines a [capped requirement](http://latency4j.github.io/repo/org/latency4j/CappedLatencyRequirement.html). 
