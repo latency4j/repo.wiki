@@ -1,18 +1,17 @@
-### Table of Contents
-1. [<alertHandlers>](#user-content-alerthandlers)
-	1. [<alertHandler>](#user-content-alerthandlers)
-2. [<latencyRequirements>](#user-content-latencyrequirements)
-	1. [Common Elements](#common-elements)
-	2. [Requirement Types](#requirement-types)
-		1. [<cappedRequirement>](#user-content-cappedrequirement)
-		2. [<statisticalRequirement>](#user-content-statisticalrequirement)
-
-####Latency4J Configuration
 In this section, we describe the various elements and attributes type that define the structure of an [Latency4J](http://github.com/latency4j/repo/wiki) configuration-file. 
 An [Latency4J](http://github.com/latency4j/repo/wiki) configuration consists of two main sections, the first encapsulating the 
 [alert-handler](http://latency4j.github.io/repo/org/latency4j/AlertHandler.html) definitions for the runtime, and the 
 second encapsulating the latency requirements to be monitored. This is evident from the top-level elements in the configuration 
 structure: `<alertHandlers>` and `<latencyRequirements>`.
+
+### Outline
+1. [<`alertHandlers>`](#user-content-alerthandlers)
+	1. [`<alertHandler>`](#user-content-alerthandlers)
+2. [`<latencyRequirements>`](#user-content-latencyrequirements)
+	1. [Common Elements](#common-elements)
+	2. [Requirement Types](#requirement-types)
+		1. [`<cappedRequirement>`](#user-content-cappedrequirement)
+		2. [`<statisticalRequirement>`](#user-content-statisticalrequirement)
 
 ####`<alertHandlers>`
 
