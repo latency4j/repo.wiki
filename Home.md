@@ -14,6 +14,6 @@ The project documentation is organised as follows.
 
 * **[Configuration File Structure](3.-Configuration-File-Structure):** The _**quick start guides**_ are aimed at providing sufficient information to get started, including setting up basic config files. This section provides further details on the structure of configuration files, and the relationship between its various elements.
 
-* **[Overriding Configuration Location](4.-Overriding-Configuration-Location):** Is a short section on how to override the name and location of the [default _**latency4j.xml**_](3.-Configuration-File-Structure) configuration file.
+* **[Overriding Configuration Location](4.-Specifying-the-Configuration-File-Location):** Is a short section on how to override the name and location of the [default _**latency4j.xml**_](3.-Configuration-File-Structure) configuration file.
 
-* **[Implementing an Alert Handler](5.Implementing-an-Alert-Handler):** Describes how to implement a custom alert handler, which can be used with or in place of those provided in the library.
+* **[Implementing an Alert Handler](5.-Implementing-an-Alert-Handler):** Describes how to implement a custom alert handler, which can be used with or in place of those provided in the library.
