@@ -1,2 +1,2 @@
 1. Quick Start Examples
-  a. [API Demo](1a.-Quick-Start---API-Demo)
+  1. [API Demo](1a.-Quick-Start---API-Demo)
