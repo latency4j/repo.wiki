@@ -6,7 +6,8 @@
     1. [Exception Handling](1.1.4.-Exception Handling)
   1. Spring Integration
     1. [Annotation-Driven Monitoring](1.2.1.-Annotation-Driven-Monitoring)
-    1. [Declaration as an Aspect](1.2.2.-Declaration-as-an-Aspect)
+    1. [Annotations with Custom Initialization](1.2.2.-Annotations-with-Custom-Initialization)
+    1. [Declaration as an Aspect](1.2.3.-Declaration-as-an-Aspect)
 1. [Basic Concepts](2.-Basic-Concepts)
 1. [Configuration File Structure](3.-Configuration-File-Structure)
 1. [Overriding Configuration Location](4.-Specifying-the-Configuration-File-Location)
