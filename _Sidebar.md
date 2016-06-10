@@ -1,7 +1,6 @@
 ######[Javadoc](http://latency4j.github.io/repo/index.html)
 ----
 ######User Guide
-----
 1. Quick Start Examples
   1. Direct Invocation via API
     1. [Simple Initialization](1.1.1.-Simple-Initializaion-via-API)
