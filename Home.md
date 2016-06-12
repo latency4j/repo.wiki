@@ -6,7 +6,7 @@ The project documentation is organised as follows.
 
 * **Quick Start Guides**: These are a collection of quick and easy examples which fit simple use cases of the library. They are intended to be self-contained, thus allowing adopters to get going immediately without having to delve deeper into the documentation.
 
-* **[Maven/Gradle/Ivy Dependencies and Downloading](6.-Dependencies-Information):** Dependency information required to import library into a target runtime/development build.
+* **[Maven/Gradle/Ivy Dependencies and Downloading](Dependency-Information):** Dependency information required to import library into a target runtime/development build.
 
 * **[Basic Concepts](2.-Basic-Concepts):**  An easy-to-digest, and in-depth explanation of the concepts and components that underpin and make up the library. This section covers the various types of latency requirements, alert and latency-perssistence management amongst other things. 
 
