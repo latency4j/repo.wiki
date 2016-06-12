@@ -27,3 +27,17 @@
 ...
 ```
 #####Gradle
+----
+######Repository
+```
+repositories {
+    ...
+    maven {
+        url "https://oss.sonatype.org/content/groups/public"
+    }
+}
+```
+######Dependency Definition
+```
+compile group: 'com.github.latency4j', name: 'latency4j', version: '...'
+```
