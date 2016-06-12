@@ -1,5 +1,7 @@
 ######[Javadoc](http://latency4j.github.io/repo/index.html)
 ----
+######[Dependency/Download Info](Dependency-Information)
+----
 ######User Guide
 1. Quick Start Examples
   1. Direct Invocation via API
@@ -11,7 +13,6 @@
     1. [Annotation-Driven Monitoring](1.2.1.-Annotation-Driven-Monitoring)
     1. [Annotations with Custom Initialization](1.2.2.-Annotations-with-Custom-Initialization)
     1. [Declaration as an Aspect](1.2.3.-Declaration-as-an-Aspect)
-1. [Dependency Info./Download Links](Dependency-Information)
 1. [Basic Concepts](2.-Basic-Concepts)
 1. [Configuration File Structure](3.-Configuration-File-Structure)
 1. [Overriding Configuration Location](4.-Specifying-the-Configuration-File-Location)
