@@ -1,6 +1,6 @@
-######[Javadoc](http://latency4j.github.io/repo/index.html)
+*[Javadoc](http://latency4j.github.io/repo/index.html)
 ----
-######[Dependency/Download Info](Dependency-Information)
+*[Dependency/Download Info](Dependency-Information)
 ----
 ######User Guide
 1. Quick Start Examples
