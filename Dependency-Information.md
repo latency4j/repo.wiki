@@ -17,6 +17,7 @@
 </project>
 ```
 ######Dependency Definition
+```
 ...
 <dependency>
 	<groupId>com.github.latency4j</groupId>
@@ -24,5 +25,5 @@
 	<version>...</version>
 </dependency>
 ...
-
+```
 #####Gradle
