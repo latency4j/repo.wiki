@@ -20,5 +20,5 @@
 
 ----
 ######Project Info
-*. [Travis CI Build](https://travis-ci.org/latency4j/repo)
+* [Travis CI Build](https://travis-ci.org/latency4j/repo)
 
