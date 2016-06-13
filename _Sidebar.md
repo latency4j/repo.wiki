@@ -17,4 +17,7 @@
 1. [Configuration File Structure](3.-Configuration-File-Structure)
 1. [Overriding Configuration Location](4.-Specifying-the-Configuration-File-Location)
 1. [Implementing an Alert Handler](5.-Implementing-an-Alert-Handler)
+----
+######Project Info
+1. [Travis CI Build](https://travis-ci.org/latency4j/repo)
 
